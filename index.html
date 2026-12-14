@@ -8,27 +8,27 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <style>
-    header h1 {
-    font-family: 'Pacifico', cursive;
-    font-size: 2.5rem;
-    text-align: center;
-    margin: 1rem 0;
-}
+        header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
 
-    .btn-instagram {
-    background: #E1306C;
-    color: white;
-    padding: 0.7rem 1.5rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.btn-instagram:hover {
-    background: #C13584;
-}
+        .btn-instagram {
+            background: #E1306C;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-instagram:hover {
+            background: #C13584;
+        }
 
         :root {
             --rojo: #D31313;
@@ -41,6 +41,28 @@
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body { background-color: var(--gris-fondo); color: var(--texto-principal); padding-bottom: 7rem; }
+
+        /* SELECTOR DE IDIOMA */
+        .barra-idioma {
+            background-color: #990000;
+            color: var(--blanco);
+            padding: 0.5rem 1.2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        .barra-idioma select {
+            background-color: var(--amarillo);
+            color: var(--oscuro);
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
 
         /* HEADER */
         header {
@@ -62,12 +84,7 @@
         }
         .logo-circulo i { color: var(--rojo); font-size: 2.2rem; }
         header h1 {
-            header h1 {
-    font-family: 'Pacifico', cursive; /* Fuente cursiva moderna */
-    font-size: 2.5rem;
-    margin: 0;
-}
-
+            font-family: 'Pacifico', cursive;
             font-size: 2.5rem; font-weight: 700; color: var(--amarillo);
             text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.25);
@@ -97,8 +114,6 @@
             border: 1.5px solid #E5E7EB; transition: all 0.18s;
         }
         .nav-menu a:hover { background: var(--rojo); color: #fff; border-color: var(--rojo); }
-      
-
 
         /* CONTAINER */
         .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
@@ -190,25 +205,36 @@
 </head>
 <body>
 
+<div class="barra-idioma">
+    <label for="selector-idioma" id="lbl-idioma"><i class="fa-solid fa-globe"></i> Idioma:</label>
+    <select id="selector-idioma" onchange="cambiarIdioma(this.value)">
+        <option value="es">🇪🇸 Español</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="it">🇮🇹 Italiano</option>
+    </select>
+</div>
+
 <header>
     <div class="logo-circulo"><i class="fa-solid fa-utensils"></i></div>
     <h1>La Comelona Onde Makoy</h1>
-    <p><i class="fa-solid fa-phone"></i> Express y SINPE Móvil: 6226 - 4152</p>
-    <a href="https://wa.me/50662264152" class="btn-ordenar-header" target="_blank">
+    <p id="header-tel"><i class="fa-solid fa-phone"></i> Express y SINPE Móvil: 6226 - 4152</p>
+    <a href="https://wa.me/50662264152" class="btn-ordenar-header" target="_blank" id="btn-ordenar-wa">
         <i class="fa-brands fa-whatsapp"></i> ¡Pedir por WhatsApp Ahora!
     </a>
 </header>
 
 <!-- NAV RÁPIDA -->
 <nav class="nav-menu">
-    <a href="#antojos">🍟 Antojos</a>
-    <a href="#arroces">🍚 Arroces</a>
-    <a href="#sopas">🍲 Sopas</a>
-    <a href="#especiales">🍽️ Especiales</a>
-    <a href="#hamburguesas">🍔 Hamburguesas</a>
-    <a href="#helados">🍦 Helados</a>
-    <a href="#bebidas">☕ Bebidas</a>
-
+    <a href="#antojos" id="nav-antojos">🍟 Antojos</a>
+    <a href="#arroces" id="nav-arroces">🍚 Arroces</a>
+    <a href="#sopas" id="nav-sopas">🍲 Sopas</a>
+    <a href="#especiales" id="nav-especiales">🍽️ Especiales</a>
+    <a href="#hamburguesas" id="nav-hamburguesas">🍔 Hamburguesas</a>
+    <a href="#helados" id="nav-helados">🍦 Helados</a>
+    <a href="#bebidas" id="nav-bebidas">☕ Bebidas</a>
 </nav>
 
 <div class="container">
@@ -218,7 +244,7 @@
     ═══════════════════════════════════════════ -->
     <div class="seccion-titulo" id="antojos">
         <i class="fa-solid fa-fire-flame-curved"></i>
-        <h2>Antojos Rápidos</h2>
+        <h2 id="sec-antojos">Antojos Rápidos</h2>
     </div>
     <div class="menu-grid">
 
@@ -405,7 +431,7 @@
     ═══════════════════════════════════════════ -->
     <div class="seccion-titulo" id="arroces">
         <i class="fa-solid fa-bowl-rice"></i>
-        <h2>Arroces y Casados</h2>
+        <h2 id="sec-arroces">Arroces y Casados</h2>
     </div>
     <div class="menu-grid">
 
@@ -464,7 +490,7 @@
     ═══════════════════════════════════════════ -->
     <div class="seccion-titulo" id="sopas">
         <i class="fa-solid fa-bowl-food"></i>
-        <h2>Sopas</h2>
+        <h2 id="sec-sopas">Sopas</h2>
     </div>
     <div class="menu-grid">
 
@@ -491,7 +517,7 @@
     ═══════════════════════════════════════════ -->
     <div class="seccion-titulo" id="especiales">
         <i class="fa-solid fa-plate-wheat"></i>
-        <h2>Platos Especiales</h2>
+        <h2 id="sec-especiales">Platos Especiales</h2>
     </div>
     <div class="menu-grid">
 
@@ -620,7 +646,7 @@
                 <h3>Langosta</h3>
                 <p class="descripcion">La joya marina premium del menú. Preparación especial de la casa.</p>
             </div>
-            <div class="plato-precio">Depende de la temporada</div>
+            <div class="plato-precio" id="precio-langosta">Depende de la temporada</div>
         </div>
 
     </div>
@@ -630,7 +656,7 @@
     ═══════════════════════════════════════════ -->
     <div class="seccion-titulo" id="hamburguesas">
         <i class="fa-solid fa-burger"></i>
-        <h2>Hamburguesas y Burritos</h2>
+        <h2 id="sec-hamburguesas">Hamburguesas y Burritos</h2>
     </div>
     <div class="menu-grid">
 
@@ -721,7 +747,7 @@
     ═══════════════════════════════════════════ -->
     <div class="seccion-titulo" id="helados">
         <i class="fa-solid fa-ice-cream"></i>
-        <h2>Batidos y Helados</h2>
+        <h2 id="sec-helados">Batidos y Helados</h2>
     </div>
     <div class="menu-grid">
 
@@ -732,11 +758,11 @@
             </div>
             <div class="precios-flex">
                 <div class="badge-precio">
-                    <span class="tipo">En Agua</span>
+                    <span class="tipo" id="tipo-agua">En Agua</span>
                     <span class="monto">¢1,500</span>
                 </div>
                 <div class="badge-precio">
-                    <span class="tipo">En Leche</span>
+                    <span class="tipo" id="tipo-leche">En Leche</span>
                     <span class="monto">¢2,200</span>
                 </div>
             </div>
@@ -799,45 +825,46 @@
         </div>
 
     </div>
-<!-- ═══════════════════════════════════════════
-     BEBIDAS CALIENTES
-═══════════════════════════════════════════ -->
-<div class="seccion-titulo" id="bebidas">
-    <i class="fa-solid fa-mug-hot"></i>
-    <h2>Bebidas Calientes</h2>
-</div>
-<div class="menu-grid">
 
-    <div class="plato-tarjeta">
-        <div class="plato-info">
-            <h3>Chocolate Espumoso</h3>
-            <p class="descripcion">Delicioso chocolate caliente con espuma cremosa.</p>
-        </div>
-        <div class="plato-precio">¢1,200</div>
+    <!-- ═══════════════════════════════════════════
+         BEBIDAS CALIENTES
+    ═══════════════════════════════════════════ -->
+    <div class="seccion-titulo" id="bebidas">
+        <i class="fa-solid fa-mug-hot"></i>
+        <h2 id="sec-bebidas">Bebidas Calientes</h2>
     </div>
+    <div class="menu-grid">
 
-    <div class="plato-tarjeta">
-        <div class="plato-info">
-            <h3>Café Expresso</h3>
-            <p class="descripcion">Café intenso y aromático preparado al estilo clásico.</p>
+        <div class="plato-tarjeta">
+            <div class="plato-info">
+                <h3>Chocolate Espumoso</h3>
+                <p class="descripcion">Delicioso chocolate caliente con espuma cremosa.</p>
+            </div>
+            <div class="plato-precio">¢1,200</div>
         </div>
-        <div class="plato-precio">¢1,200</div>
-    </div>
 
-    <div class="plato-tarjeta">
-        <div class="plato-info">
-            <h3>Café Ristretti</h3>
-            <p class="descripcion">Versión concentrada del expresso, con sabor fuerte y profundo.</p>
+        <div class="plato-tarjeta">
+            <div class="plato-info">
+                <h3>Café Expresso</h3>
+                <p class="descripcion">Café intenso y aromático preparado al estilo clásico.</p>
+            </div>
+            <div class="plato-precio">¢1,200</div>
         </div>
-        <div class="plato-precio">¢1,200</div>
-    </div>
 
-</div>
+        <div class="plato-tarjeta">
+            <div class="plato-info">
+                <h3>Café Ristretti</h3>
+                <p class="descripcion">Versión concentrada del expresso, con sabor fuerte y profundo.</p>
+            </div>
+            <div class="plato-precio">¢1,200</div>
+        </div>
+
+    </div>
 
     <!-- MAPA -->
     <div class="seccion-titulo">
         <i class="fa-solid fa-map-location-dot"></i>
-        <h2>Ubicación</h2>
+        <h2 id="sec-ubicacion">Ubicación</h2>
     </div>
     <div class="mapa-wrap">
         <iframe
@@ -851,7 +878,7 @@
 <!-- BARRA FIJA INFERIOR -->
 <div class="barra-contacto">
     <div class="contacto-info">
-        <span class="tagline">Pedidos Expreso / SINPE:</span>
+        <span class="tagline" id="footer-tagline">Pedidos Expreso / SINPE:</span>
         <span class="telefono">6226-4152</span>
     </div>
     <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
@@ -861,13 +888,570 @@
         <a href="https://www.facebook.com/profile.php?id=61559751075827" target="_blank" rel="noopener noreferrer" class="btn-facebook">
             <i class="fa-brands fa-facebook-f"></i> Facebook
         </a>
-      <a href="https://www.instagram.com/la_comelona_macoy/" target="_blank" rel="noopener noreferrer" class="btn-instagram">
-    <i class="fa-brands fa-instagram"></i> Instagram
-</a>
-
+        <a href="https://www.instagram.com/la_comelona_macoy/" target="_blank" rel="noopener noreferrer" class="btn-instagram">
+            <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
     </div>
 </div>
 
+<script>
+    const platosES = [];
+    document.querySelectorAll('.plato-tarjeta').forEach(card => {
+        const h3 = card.querySelector('h3');
+        const badge = h3.querySelector('.badge-nuevo');
+        const nombreLimpio = h3.textContent.replace('NUEVO', '').trim();
+        const desc = card.querySelector('.descripcion').innerHTML;
+        platosES.push({
+            nombre: nombreLimpio,
+            esNuevo: Boolean(badge),
+            desc: desc
+        });
+    });
+
+    const platosPorIdioma = {
+        es: platosES,
+        en: [
+            { nombre: "Quesadillas", esNuevo: true, desc: "Tortilla stuffed with melted cheese and your choice of meat." },
+            { nombre: "Papacoys", esNuevo: true, desc: "Nacho-style fries loaded with fresh shrimp and special dressings." },
+            { nombre: "Special Sausage", esNuevo: true, desc: "Special sausages served with french fries and house sauces." },
+            { nombre: "Large Special Sausage", esNuevo: true, desc: "Large version of our special sausages with extra fries and sauces." },
+            { nombre: "Large Salchipapas", esNuevo: false, desc: "Generous portion of french fries and sliced sausages with sauces." },
+            { nombre: "Small Salchipapa", esNuevo: false, desc: "Personal portion of our traditional french fries with sliced sausage." },
+            { nombre: "Small Salchipapa + Cheese", esNuevo: false, desc: "French fries and sliced sausages topped with melted cheese." },
+            { nombre: "Large Salchipapa + Cheese", esNuevo: false, desc: "Giant portion of salchipapas smothered in melted cheese." },
+            { nombre: "Large French Fries", esNuevo: false, desc: "Classic-cut crispy french fries in a generous portion." },
+            { nombre: "Small French Fries", esNuevo: false, desc: "Ideal single serving of our crispy french fries." },
+            { nombre: "Small Nachos (Beef or Chicken)", esNuevo: false, desc: "Crispy corn tortilla chips with beans, meat, cheese, and dressings." },
+            { nombre: "Large Nachos (Beef or Chicken)", esNuevo: false, desc: "Large loaded nacho platter, ideal for sharing." },
+            { nombre: "Papanacho / Pata Nacho", esNuevo: false, desc: "Amazing combination of fries or fried plantains (patacón) nacho style." },
+            { nombre: "Chalupas", esNuevo: false, desc: "Crispy tortilla topped with beans, meat, cabbage, and special dressings." },
+            { nombre: "Loaded Empanada (Arreglada)", esNuevo: false, desc: "Stuffed fried turnover, split open and topped with salad and sauces." },
+            { nombre: "Plain Empanada", esNuevo: false, desc: "Traditional fried turnover stuffed with your favorite filling." },
+            { nombre: "Costa Rican Beef Taco", esNuevo: false, desc: "Rolled crispy taco stuffed with seasoned beef, cabbage, and sauces." },
+            { nombre: "Costa Rican Chicken Taco", esNuevo: false, desc: "Crispy rolled taco stuffed with juicy shredded chicken." },
+            { nombre: "Loaded Patacones", esNuevo: false, desc: "Crispy fried green plantains with refried beans, meat, salad, and sauces." },
+            { nombre: "Loaded Patacón with Shrimp", esNuevo: false, desc: "Giant loaded fried plantain topped with plenty of shrimp." },
+            { nombre: "Side of Patacones", esNuevo: false, desc: "Portion of golden crispy fried green plantains, ideal as a side." },
+            { nombre: "Quesadillas (Fast Food)", esNuevo: false, desc: "Giant toasted flour tortilla stuffed with melted cheese and meat." },
+            { nombre: "Cantonese Fried Rice", esNuevo: false, desc: "Delicious stir-fried rice with our traditional secret house touch." },
+            { nombre: "Pork Fried Rice", esNuevo: false, desc: "Made with tender, seasoned chunks of selected pork." },
+            { nombre: "Chicken Fried Rice", esNuevo: false, desc: "The classic Costa Rican-style chicken rice." },
+            { nombre: "Shrimp Fried Rice", esNuevo: false, desc: "Prepared with flavorful fresh shrimp." },
+            { nombre: "Shrimp with Rice", esNuevo: false, desc: "Premium house specialty loaded with abundant shrimp." },
+            { nombre: "Casado (Traditional Platter)", esNuevo: false, desc: "Complete balanced Costa Rican lunch with homemade flavor." },
+            { nombre: "Creamy Seafood Soup (in Milk)", esNuevo: false, desc: "Rich, creamy soup with fresh assorted seafood cooked in milk." },
+            { nombre: "Seafood Broth Soup (in Water)", esNuevo: false, desc: "Pure, comforting ocean flavor in a hearty seafood broth." },
+            { nombre: "Chicken Cordon Bleu", esNuevo: false, desc: "Stuffed chicken breast, perfectly breaded and golden-fried." },
+            { nombre: "Stuffed Chicken Wings", esNuevo: false, desc: "Crispy chicken wings with a unique house stuffing." },
+            { nombre: "Regular Chicken Wings", esNuevo: false, desc: "Classic fried wings, crispy outside and juicy inside." },
+            { nombre: "Chicken Wings (12 pcs)", esNuevo: false, desc: "Perfect portion to enjoy and share anytime." },
+            { nombre: "Chicken Wings (24 pcs)", esNuevo: false, desc: "The ultimate feast for true wing lovers." },
+            { nombre: "Chicken Breast Fillet", esNuevo: false, desc: "Tender chicken breast grilled or cooked to your liking." },
+            { nombre: "Chicken Fillet in White Sauce", esNuevo: false, desc: "Topped with a creamy, delicious homemade white sauce." },
+            { nombre: "Chicken Fajitas", esNuevo: false, desc: "Chicken breast strips sautéed to perfection with fresh vegetables." },
+            { nombre: "Mexican-Style Taco", esNuevo: false, desc: "Loaded with top ingredients and spectacular seasoning." },
+            { nombre: "Breaded Shrimp", esNuevo: false, desc: "Crispy battered shrimp fried to golden perfection." },
+            { nombre: "Garlic Shrimp", esNuevo: false, desc: "Bathed in an aromatic, exquisite garlic butter sauce." },
+            { nombre: "Fish Fillet", esNuevo: false, desc: "Fresh juicy fish fillet cooked to your preference." },
+            { nombre: "Pork Rinds (Chicharrones)", esNuevo: false, desc: "Crispy, meaty, well-seasoned fried pork belly chunks." },
+            { nombre: "Smoked Pork Ribs", esNuevo: false, desc: "Tender, juicy smoked pork ribs with amazing flavor." },
+            { nombre: "Mixed Platter (Surtidas)", esNuevo: false, desc: "Large assorted platter ideal for sharing with family or groups." },
+            { nombre: "Lobster", esNuevo: false, desc: "The premium seafood gem of our menu. Special house preparation." },
+            { nombre: "Combo Burger", esNuevo: false, desc: "Classic delicious burger, perfect for a quick craving." },
+            { nombre: "Shredded Beef Burger", esNuevo: true, desc: "Delicious burger made with juicy shredded beef and special dressings." },
+            { nombre: "Mexican Burger", esNuevo: false, desc: "Prepared with Mexican-inspired toppings and seasoning." },
+            { nombre: "Crispy Chicken Burger", esNuevo: false, desc: "Made with an extra-crispy premium chicken breast fillet." },
+            { nombre: "Krabby Patty (Cangreburguer)", esNuevo: false, desc: "A fun, secret recipe from our menu that you will love." },
+            { nombre: "House Burger", esNuevo: false, desc: "1/4 lb patty, crispy smoked bacon, ham, cheese, and special sauces." },
+            { nombre: "Pataburguer (Plantain Burger)", esNuevo: false, desc: "Innovative burger using giant golden fried plantains instead of bread." },
+            { nombre: "Big Cheese Burger", esNuevo: false, desc: "Double 1/4 lb patty, double ham, double bacon, and extra melted cheese." },
+            { nombre: "Shrimp Burger", esNuevo: false, desc: "Seafood specialty topped with juicy sautéed shrimp." },
+            { nombre: "La Bichota (Monster Burger)", esNuevo: false, desc: "Our signature burger—the biggest and most loaded on the menu." },
+            { nombre: "Natural & Special Smoothies", esNuevo: false, desc: "<strong>Flavors:</strong> Banana, Banana Chocolate, Chocolate, Choco-Strawberry, Mango, Strawberry, Strawberry Banana, Melon, Blackberry, Watermelon, Pineapple, Strawberry Lemon, Choco-Peanut, Cream, Mint Lime, Mixed Berries, Soursop (Guanábana)." },
+            { nombre: "Regular Ice Cream Cone", esNuevo: false, desc: "Classic soft-serve ice cream in a traditional crispy cone." },
+            { nombre: "Small Sugar Cone", esNuevo: false, desc: "Sweet sugar cone in an individual small serving." },
+            { nombre: "Large Waffle Sugar Cone", esNuevo: false, desc: "Sweet waffle sugar cone in its largest presentation." },
+            { nombre: "Small Ice Cream Basket", esNuevo: true, desc: "Crispy waffle basket with assorted ice cream, perfect for one." },
+            { nombre: "Large Ice Cream Basket", esNuevo: true, desc: "Large waffle basket with assorted ice cream, ideal for sharing." },
+            { nombre: "Banana Split", esNuevo: false, desc: "Classic dessert with fresh banana, three scoops of ice cream, wafers, syrups, and toppings." },
+            { nombre: "Fruit Salad", esNuevo: false, desc: "Fresh diced seasonal fruit mix topped with ice cream and sweet syrup." },
+            { nombre: "Frothy Hot Chocolate", esNuevo: false, desc: "Delicious hot chocolate topped with creamy foam." },
+            { nombre: "Espresso Coffee", esNuevo: false, desc: "Intense, aromatic coffee brewed in classic style." },
+            { nombre: "Ristretto Coffee", esNuevo: false, desc: "Concentrated espresso shot with a bold, deep flavor." }
+        ],
+        fr: [
+            { nombre: "Quesadillas", esNuevo: true, desc: "Tortilla garnie de fromage fondu et de viande au choix." },
+            { nombre: "Papacoys", esNuevo: true, desc: "Frites façon nachos garnies de crevettes fraîches et de sauces spéciales." },
+            { nombre: "Saucisse Spéciale", esNuevo: true, desc: "Saucisses spéciales accompagnées de frites et de sauces maison." },
+            { nombre: "Grande Saucisse Spéciale", esNuevo: true, desc: "Grande portion de nos saucisses spéciales avec plus de frites et sauces." },
+            { nombre: "Grandes Salchipapas", esNuevo: false, desc: "Généreuse portion de frites et saucisses accompagnées de sauces." },
+            { nombre: "Petite Salchipapa", esNuevo: false, desc: "Portion individuelle de nos frites traditionnelles avec saucisse." },
+            { nombre: "Petite Salchipapa + Fromage", esNuevo: false, desc: "Frites et saucisses recouvertes de fromage fondu." },
+            { nombre: "Grande Salchipapa + Fromage", esNuevo: false, desc: "Portion géante de salchipapas nappées de fromage fondu." },
+            { nombre: "Grandes Frites", esNuevo: false, desc: "Frites croustillantes coupe classique en portion généreuse." },
+            { nombre: "Petites Frites", esNuevo: false, desc: "Portion individuelle idéale de nos frites croustillantes." },
+            { nombre: "Petits Nachos (Bœuf ou Poulet)", esNuevo: false, desc: "Chips de maïs croustillantes avec haricots, viande, fromage et sauces." },
+            { nombre: "Grands Nachos (Bœuf ou Poulet)", esNuevo: false, desc: "Grande portion de nachos bien garnie, idéale à partager." },
+            { nombre: "Papanacho / Pata Nacho", esNuevo: false, desc: "Délicieuse combinaison de frites ou bananes plantains façon nachos." },
+            { nombre: "Chalupas", esNuevo: false, desc: "Tortilla croustillante garnie de haricots, viande, chou et sauces." },
+            { nombre: "Empanada Garnie (Arreglada)", esNuevo: false, desc: "Chausson frit farci, ouvert et garni de salade et de sauces." },
+            { nombre: "Empanada Simple", esNuevo: false, desc: "Chausson frit traditionnel farci selon votre choix." },
+            { nombre: "Taco Tico au Bœuf", esNuevo: false, desc: "Taco roulé costaricien croustillant farci au bœuf, chou et sauces." },
+            { nombre: "Taco Tico au Poulet", esNuevo: false, desc: "Taco croustillant farci au savoureux poulet effiloché." },
+            { nombre: "Patacones Garnis", esNuevo: false, desc: "Bananes plantains vertes frites avec purée de haricots, viande et salade." },
+            { nombre: "Patacón Garni aux Crevettes", esNuevo: false, desc: "Patacón géant garni d'une généreuse portion de crevettes." },
+            { nombre: "Portion de Patacones", esNuevo: false, desc: "Bananes plantains vertes dorées et croustillantes en accompagnement." },
+            { nombre: "Quesadillas (Fast Food)", esNuevo: false, desc: "Grande tortilla de blé grillée garnie de fromage fondu et viande." },
+            { nombre: "Riz Cantonais", esNuevo: false, desc: "Délicieux riz sauté avec la touche secrète de la maison." },
+            { nombre: "Riz au Porc", esNuevo: false, desc: "Préparé avec de tendres morceaux de porc assaisonnés." },
+            { nombre: "Riz au Poulet", esNuevo: false, desc: "Le grand classique riz au poulet à la façon costaricienne." },
+            { nombre: "Riz aux Crevettes", esNuevo: false, desc: "Préparé avec des crevettes fraîches savoureuses." },
+            { nombre: "Crevettes avec Riz", esNuevo: false, desc: "Spécialité premium généreusement garnie de crevettes." },
+            { nombre: "Casado (Plat Typique)", esNuevo: false, desc: "Déjeuner complet typique équilibré au goût fait maison." },
+            { nombre: "Soupe de Fruits de Mer au Lait", esNuevo: false, desc: "Soupe crémeuse aux fruits de mer frais cuisinée au lait." },
+            { nombre: "Soupe de Fruits de Mer (Bouillon)", esNuevo: false, desc: "La saveur pure et réconfortante de la mer dans un bouillon riche." },
+            { nombre: "Cordon Bleu de Poulet", esNuevo: false, desc: "Blanc de poulet farci, pané et doré à la perfection." },
+            { nombre: "Ailes de Poulet Farcies", esNuevo: false, desc: "Ailes croustillantes avec une farce unique de la maison." },
+            { nombre: "Ailes de Poulet Classiques", esNuevo: false, desc: "Ailes frites croustillantes à l'extérieur et juteuses à l'intérieur." },
+            { nombre: "Ailes de Poulet (12 pièces)", esNuevo: false, desc: "Portion parfaite à déguster et partager à tout moment." },
+            { nombre: "Ailes de Poulet (24 pièces)", esNuevo: false, desc: "Le festin ultime pour les vrais amateurs d'ailes de poulet." },
+            { nombre: "Filet de Poulet", esNuevo: false, desc: "Tendre blanc de poulet grillé ou cuit selon votre goût." },
+            { nombre: "Filet de Poulet Sauce Blanche", esNuevo: false, desc: "Nappé d'une délicieuse sauce blanche crémeuse maison." },
+            { nombre: "Fajitas de Poulet", esNuevo: false, desc: "Émincé de poulet sauté avec des légumes frais." },
+            { nombre: "Taco Façon Mexicaine", esNuevo: false, desc: "Garni des meilleurs ingrédients et d'un assaisonnement savoureux." },
+            { nombre: "Crevettes Panées", esNuevo: false, desc: "Crevettes croustillantes panées et dorées à la perfection." },
+            { nombre: "Crevettes à l'Ail", esNuevo: false, desc: "Nappées d'une sauce parfumée à l'ail et au beurre." },
+            { nombre: "Filet de Poisson", esNuevo: false, desc: "Filet de poisson frais et juteux cuit selon votre préférence." },
+            { nombre: "Chicharrones (Poitrine de Porc)", esNuevo: false, desc: "Morceaux de porc frits croustillants, charnus et bien assaisonnés." },
+            { nombre: "Travers de Porc Fumés", esNuevo: false, desc: "Côtes de porc fumées tendres et juteuses." },
+            { nombre: "Plateau Mixte (Surtidas)", esNuevo: false, desc: "Grand plateau varié idéal à partager en famille ou en groupe." },
+            { nombre: "Langouste", esNuevo: false, desc: "Le joyau marin de notre menu. Préparation spéciale de la maison." },
+            { nombre: "Burger Combo", esNuevo: false, desc: "Burger classique délicieux, parfait pour une petite faim rapide." },
+            { nombre: "Burger Effiloché de Bœuf", esNuevo: true, desc: "Délicieux burger préparé avec du bœuf effiloché et des sauces spéciales." },
+            { nombre: "Burger Mexicain", esNuevo: false, desc: "Préparé avec des ingrédients et saveurs d'inspiration mexicaine." },
+            { nombre: "Burger Poulet Croustillant", esNuevo: false, desc: "Avec un filet de poulet pané ultra-croustillant." },
+            { nombre: "Pâté de Crabe (Cangreburguer)", esNuevo: false, desc: "Une recette amusante et secrète de notre menu." },
+            { nombre: "Burger Maison", esNuevo: false, desc: "Steak 1/4 lb, bacon fumé croustillant, jambon, fromage et sauces maison." },
+            { nombre: "Pataburguer (Burger Plantain)", esNuevo: false, desc: "Burger original où le pain est remplacé par des patacones dorés." },
+            { nombre: "Big Cheese Burger", esNuevo: false, desc: "Double steak 1/4 lb, double jambon, double bacon et fromage fondu." },
+            { nombre: "Burger aux Crevettes", esNuevo: false, desc: "Spécialité marine garnie de crevettes sautées juteuses." },
+            { nombre: "La Bichota (Burger Géant)", esNuevo: false, desc: "Notre burger signature, le plus grand et le plus garni du menu." },
+            { nombre: "Smoothies Naturels et Spéciaux", esNuevo: false, desc: "<strong>Parfums :</strong> Banane, Banane Chocolat, Chocolat, Choco-Fraise, Mangue, Fraise, Fraise Banane, Melon, Mûre, Pastèque, Ananas, Fraise Citron, Choco-Cacahuète, Crème, Citron Menthe, Fruits Rouges, Corossol (Guanábana)." },
+            { nombre: "Cornet de Glace Classique", esNuevo: false, desc: "Glace à l'italienne servie dans un cornet croustillant traditionnel." },
+            { nombre: "Petit Cornet Sucré", esNuevo: false, desc: "Cornet sucré en portion individuelle." },
+            { nombre: "Grand Cornet Gaufre Sucré", esNuevo: false, desc: "Grand cornet gaufre sucré croustillant." },
+            { nombre: "Petit Panier de Glaces", esNuevo: true, desc: "Panier gaufré garni d'un assortiment de glaces, parfait pour une personne." },
+            { nombre: "Grand Panier de Glaces", esNuevo: true, desc: "Grand panier gaufré garni de glaces variées, idéal à partager." },
+            { nombre: "Banana Split", esNuevo: false, desc: "Dessert classique avec banane fraîche, trois boules de glace, gaufrettes et sirops." },
+            { nombre: "Salade de Fruits", esNuevo: false, desc: "Mélange frais de fruits de saison coupés avec glace et sirop sucré." },
+            { nombre: "Chocolat Chaud Mousseux", esNuevo: false, desc: "Délicieux chocolat chaud surmonté d'une mousse onctueuse." },
+            { nombre: "Café Expresso", esNuevo: false, desc: "Café intense et aromatique préparé à l'italienne." },
+            { nombre: "Café Ristretto", esNuevo: false, desc: "Expresso serré au goût corsé et profond." }
+        ],
+        de: [
+            { nombre: "Quesadillas", esNuevo: true, desc: "Tortilla gefüllt mit geschmolzenem Käse und Fleisch nach Wahl." },
+            { nombre: "Papacoys", esNuevo: true, desc: "Pommes nach Nacho-Art mit frischen Garnelen und Spezialsaucen." },
+            { nombre: "Spezialwurst", esNuevo: true, desc: "Spezialwürstchen serviert mit Pommes frites und Haussaucen." },
+            { nombre: "Große Spezialwurst", esNuevo: true, desc: "Große Portion unserer Spezialwürstchen mit extra Pommes und Saucen." },
+            { nombre: "Große Salchipapas", esNuevo: false, desc: "Großzügige Portion Pommes frites und Würstchen mit Saucen." },
+            { nombre: "Kleine Salchipapa", esNuevo: false, desc: "Einzelportion unserer traditionellen Pommes frites mit Würstchen." },
+            { nombre: "Kleine Salchipapa + Käse", esNuevo: false, desc: "Pommes frites und Würstchen überbacken mit geschmolzenem Käse." },
+            { nombre: "Große Salchipapa + Käse", esNuevo: false, desc: "Riesenportion Salchipapas mit reichlich geschmolzenem Käse." },
+            { nombre: "Große Pommes Frites", esNuevo: false, desc: "Knusprige Pommes frites im klassischen Schnitt als große Portion." },
+            { nombre: "Kleine Pommes Frites", esNuevo: false, desc: "Ideale Einzelportion unserer knusprigen Pommes frites." },
+            { nombre: "Kleine Nachos (Rind oder Hähnchen)", esNuevo: false, desc: "Knusprige Maistortillas mit Bohnen, Fleisch, Käse und Saucen." },
+            { nombre: "Große Nachos (Rind oder Hähnchen)", esNuevo: false, desc: "Große, reichhaltig belegte Nacho-Portion, ideal zum Teilen." },
+            { nombre: "Papanacho / Pata Nacho", esNuevo: false, desc: "Tolle Kombination aus Pommes oder Kochbananen im Nacho-Stil." },
+            { nombre: "Chalupas", esNuevo: false, desc: "Knusprige Tortilla mit Bohnen, Fleisch, Krautsalat und Spezialsaucen." },
+            { nombre: "Gefüllte Empanada (Arreglada)", esNuevo: false, desc: "Frittierte Teigtasche, aufgeschnitten und mit Salat und Saucen garniert." },
+            { nombre: "Einfache Empanada", esNuevo: false, desc: "Traditionelle frittierte Teigtasche mit Ihrer Lieblingsfüllung." },
+            { nombre: "Costa-Ricanischer Rindfleisch-Taco", esNuevo: false, desc: "Gerollter knuspriger Taco gefüllt mit Rindfleisch, Kohl und Saucen." },
+            { nombre: "Costa-Ricanischer Hähnchen-Taco", esNuevo: false, desc: "Knuspriger Taco gefüllt mit saftigem gezupftem Hähnchenfleisch." },
+            { nombre: "Belegte Patacones", esNuevo: false, desc: "Knusprige Kochbananen mit Bohnenmus, Fleisch, Salat und Saucen." },
+            { nombre: "Belegter Patacón mit Garnelen", esNuevo: false, desc: "Riesiger belegter Patacón mit reichlich Garnelen." },
+            { nombre: "Portion Patacones", esNuevo: false, desc: "Goldbraun frittierte grüne Kochbananen als Beilage." },
+            { nombre: "Quesadillas (Fast Food)", esNuevo: false, desc: "Große geröstete Weizentortilla gefüllt mit Käse und Fleisch." },
+            { nombre: "Kantonesischer Bratreis", esNuevo: false, desc: "Köstlicher gebratener Reis nach geheimem Hausrezept." },
+            { nombre: "Bratreis mit Schweinefleisch", esNuevo: false, desc: "Mit zarten, gewürzten Schweinefleischstücken." },
+            { nombre: "Bratreis mit Hähnchen", esNuevo: false, desc: "Der Klassiker nach costa-ricanischer Art." },
+            { nombre: "Bratreis mit Garnelen", esNuevo: false, desc: "Zubereitet mit frischen, aromatischen Garnelen." },
+            { nombre: "Garnelen mit Reis", esNuevo: false, desc: "Premium-Spezialität mit besonders vielen Garnelen." },
+            { nombre: "Casado (Traditioneller Teller)", esNuevo: false, desc: "Ausgewogenes typisches Mittagsgericht wie hausgemacht." },
+            { nombre: "Cremige Meeresfrüchtesuppe (in Milch)", esNuevo: false, desc: "Cremige Suppe mit ausgewählten frischen Meeresfrüchten in Milch gekocht." },
+            { nombre: "Meeresfrüchtesuppe (Klare Brühe)", esNuevo: false, desc: "Purer Meeresgeschmack in einer kräftigen Brühe." },
+            { nombre: "Hähnchen Cordon Bleu", esNuevo: false, desc: "Gefüllte Hähnchenbrust, knusprig paniert und goldbraun gebraten." },
+            { nombre: "Gefüllte Chicken Wings", esNuevo: false, desc: "Knusprige Hähnchenflügel mit einzigartiger Hausfüllung." },
+            { nombre: "Klassische Chicken Wings", esNuevo: false, desc: "Außen knusprig frittiert und innen saftig." },
+            { nombre: "Chicken Wings (12 Stück)", esNuevo: false, desc: "Perfekte Portion zum Genießen und Teilen." },
+            { nombre: "Chicken Wings (24 Stück)", esNuevo: false, desc: "Das ultimative Festmahl für echte Wing-Liebhaber." },
+            { nombre: "Hähnchenbrustfilet", esNuevo: false, desc: "Zartes Hähnchenbrustfilet vom Grill oder nach Wunsch zubereitet." },
+            { nombre: "Hähnchenfilet in weißer Sauce", esNuevo: false, desc: "Überzogen mit einer cremigen hausgemachten weißen Sauce." },
+            { nombre: "Hähnchen-Fajitas", esNuevo: false, desc: "Gebratene Hähnchenbruststreifen mit frischem Gemüse." },
+            { nombre: "Taco nach mexikanischer Art", esNuevo: false, desc: "Reichhaltig belegt und hervorragend gewürzt." },
+            { nombre: "Panierte Garnelen", esNuevo: false, desc: "Knusprig panierte, goldbraun frittierte Garnelen." },
+            { nombre: "Knoblauch-Garnelen", esNuevo: false, desc: "In aromatischer Knoblauch-Butter-Sauce geschwenkt." },
+            { nombre: "Fischfilet", esNuevo: false, desc: "Frisches, saftiges Fischfilet nach Wunsch zubereitet." },
+            { nombre: "Schweinekrusten (Chicharrones)", esNuevo: false, desc: "Knusprige, fleischige und gut gewürzte Schweinebauchstücke." },
+            { nombre: "Geräucherte Schweinerippchen", esNuevo: false, desc: "Zarte und saftige geräucherte Schweinerippchen." },
+            { nombre: "Gemischte Platte (Surtidas)", esNuevo: false, desc: "Große gemischte Platte, ideal für Familien oder Gruppen." },
+            { nombre: "Hummer / Languste", esNuevo: false, desc: "Das exklusive Meeresfrüchte-Highlight unseres Hauses." },
+            { nombre: "Combo Burger", esNuevo: false, desc: "Klassischer, leckerer Burger für den schnellen Hunger." },
+            { nombre: "Pulled-Beef-Burger", esNuevo: true, desc: "Köstlicher Burger mit zartem gezupftem Rindfleisch und Spezialsaucen." },
+            { nombre: "Mexikanischer Burger", esNuevo: false, desc: "Mit Zutaten und Würze nach mexikanischer Art." },
+            { nombre: "Crispy Chicken Burger", esNuevo: false, desc: "Mit einem besonders knusprigen Hähnchenbrustfilet." },
+            { nombre: "Krabbenburger (Cangreburguer)", esNuevo: false, desc: "Ein lustiges Geheimrezept aus unserer Speisekarte." },
+            { nombre: "Haus-Burger", esNuevo: false, desc: "1/4-Pfund-Patty, knuspriger Speck, Schinken, Käse und Spezialsaucen." },
+            { nombre: "Pataburguer (Kochbananen-Burger)", esNuevo: false, desc: "Innovativer Burger mit knusprigen Patacones statt Brötchen." },
+            { nombre: "Big Cheese Burger", esNuevo: false, desc: "Doppeltes 1/4-Pfund-Patty, doppelter Schinken, Speck und extra Käse." },
+            { nombre: "Garnelen-Burger", esNuevo: false, desc: "Spezialität belegt mit saftig gebratenen Garnelen." },
+            { nombre: "La Bichota (Riesen-Burger)", esNuevo: false, desc: "Unser Signature-Burger – der größte und üppigste auf der Karte." },
+            { nombre: "Frucht- & Spezial-Smoothies", esNuevo: false, desc: "<strong>Sorten:</strong> Banane, Banane-Schoko, Schokolade, Schoko-Erdbeere, Mango, Erdbeere, Erdbeere-Banane, Melone, Brombeere, Wassermelone, Ananas, Erdbeere-Zitrone, Schoko-Erdnuss, Sahne, Zitrone-Minze, Waldbeeren, Stachelannone (Guanábana)." },
+            { nombre: "Normale Eistüte", esNuevo: false, desc: "Klassisches Softeis in einer traditionellen knusprigen Waffel." },
+            { nombre: "Kleine Zuckerwaffel", esNuevo: false, desc: "Süße Zuckerwaffel als kleine Einzelportion." },
+            { nombre: "Große Zuckerwaffel", esNuevo: false, desc: "Große knusprige süße Waffeltüte." },
+            { nombre: "Kleines Eis-Körbchen", esNuevo: true, desc: "Knuspriges Waffelkörbchen mit Eisauswahl für eine Person." },
+            { nombre: "Großes Eis-Körbchen", esNuevo: true, desc: "Großes Waffelkörbchen mit verschiedenen Eissorten zum Teilen." },
+            { nombre: "Banana Split", esNuevo: false, desc: "Klassiker mit frischer Banane, drei Kugeln Eis, Waffeln und Soßen." },
+            { nombre: "Obstsalat", esNuevo: false, desc: "Frischer saisonaler Obstsalat mit Eis und süßem Sirup." },
+            { nombre: "Schaumige Heiße Schokolade", esNuevo: false, desc: "Köstliche heiße Schokolade mit cremigem Milchschaum." },
+            { nombre: "Espresso", esNuevo: false, desc: "Kräftiger, aromatischer Kaffee klassisch zubereitet." },
+            { nombre: "Ristretto", esNuevo: false, desc: "Konzentrierter Espresso mit intensivem, tiefem Geschmack." }
+        ],
+        pt: [
+            { nombre: "Quesadillas", esNuevo: true, desc: "Tortilha recheada com queijo derretido e carne à escolha." },
+            { nombre: "Papacoys", esNuevo: true, desc: "Batatas estilo nachos cobertas com camarões frescos e molhos especiais." },
+            { nombre: "Salsicha Especial", esNuevo: true, desc: "Salsichas especiais acompanhadas de batatas fritas e molhos da casa." },
+            { nombre: "Salsicha Especial Grande", esNuevo: true, desc: "Versão grande das nossas salsichas especiais com mais batatas e molhos." },
+            { nombre: "Salchipapas Grandes", esNuevo: false, desc: "Porção generosa de batatas fritas e salsichas acompanhadas de molhos." },
+            { nombre: "Salchipapa Pequena", esNuevo: false, desc: "Porção individual das nossas tradicionais batatas fritas com salsicha." },
+            { nombre: "Salchipapa + Queijo Pequena", esNuevo: false, desc: "Batatas fritas e salsichas cobertas com queijo derretido." },
+            { nombre: "Salchipapa + Queijo Grande", esNuevo: false, desc: "Porção gigante de salchipapas banhadas em muito queijo derretido." },
+            { nombre: "Batatas Fritas Grandes", esNuevo: false, desc: "Batatas de corte clássico, crocantes e em porção generosa." },
+            { nombre: "Batatas Fritas Pequenas", esNuevo: false, desc: "Porção individual ideal das nossas batatas fritas crocantes." },
+            { nombre: "Nacho Pequeno (Carne ou Frango)", esNuevo: false, desc: "Tortilhas crocantes de milho com feijão, carne, queijo e molhos." },
+            { nombre: "Nacho Grande (Carne ou Frango)", esNuevo: false, desc: "Grande porção de nachos bem recheada, ideal para compartilhar." },
+            { nombre: "Papanacho / Pata Nacho", esNuevo: false, desc: "Combinação incrível de batatas ou banana-da-terra estilo nacho." },
+            { nombre: "Chalupas", esNuevo: false, desc: "Tortilha crocante com feijão, carne, repolho e molhos especiais." },
+            { nombre: "Empanada Recheada (Arreglada)", esNuevo: false, desc: "Pastel frito recheado, aberto e servido com salada e molhos." },
+            { nombre: "Empanada Simples", esNuevo: false, desc: "Pastel frito tradicional com o recheio da sua preferência." },
+            { nombre: "Taco Tico de Carne", esNuevo: false, desc: "Taco enrolado costarriquenho recheado com carne, repolho e molhos." },
+            { nombre: "Taco Tico de Frango", esNuevo: false, desc: "Taco crocante recheado com saboroso frango desfiado." },
+            { nombre: "Patacones Recheados", esNuevo: false, desc: "Bananas-da-terra verdes fritas crocantes com feijão, carne e salada." },
+            { nombre: "Patacón Recheado com Camarão", esNuevo: false, desc: "Patacón gigante recheado acompanhado de muitos camarões." },
+            { nombre: "Porção de Patacones", esNuevo: false, desc: "Bananas-da-terra crocantes douradas, ideais como acompanhamento." },
+            { nombre: "Quesadillas (Fast Food)", esNuevo: false, desc: "Tortilha gigante tostada recheada de queijo derretido e carne." },
+            { nombre: "Arroz Cantonês", esNuevo: false, desc: "Delicioso arroz salteado com o toque secreto tradicional da casa." },
+            { nombre: "Arroz com Carne de Porco", esNuevo: false, desc: "Com suculentos pedaços de carne suína temperados." },
+            { nombre: "Arroz com Frango", esNuevo: false, desc: "O clássico arroz com frango ao estilo costarriquenho." },
+            { nombre: "Arroz com Camarão", esNuevo: false, desc: "Preparado com camarões frescos muito saborosos." },
+            { nombre: "Camarão com Arroz", esNuevo: false, desc: "Especialidade premium carregada de camarões." },
+            { nombre: "Casado (Prato Feito Típico)", esNuevo: false, desc: "Almoço típico completo e equilibrado com sabor caseiro." },
+            { nombre: "Sopa de Frutos do Mar no Leite", esNuevo: false, desc: "Sopa cremosa com frutos do mar frescos cozidos no leite." },
+            { nombre: "Sopa de Frutos do Mar na Água", esNuevo: false, desc: "O sabor puro e reconfortante do mar em um caldo saboroso." },
+            { nombre: "Cordon Bleu de Frango", esNuevo: false, desc: "Peito de frango recheado, empanado e dourado na perfeição." },
+            { nombre: "Asinhas Recheadas", esNuevo: false, desc: "Asinhas crocantes com um recheio exclusivo da casa." },
+            { nombre: "Asinhas Normais", esNuevo: false, desc: "Asinhas fritas clássicas, crocantes por fora e suculentas por dentro." },
+            { nombre: "Asinhas (Porção de 12)", esNuevo: false, desc: "Porção perfeita para saborear e compartilhar." },
+            { nombre: "Asinhas (Porção de 24)", esNuevo: false, desc: "O banquete definitivo para os amantes de asinhas." },
+            { nombre: "Filé de Frango", esNuevo: false, desc: "Peito de frango macio grelhado ou preparado ao seu gosto." },
+            { nombre: "Filé de Frango ao Molho Branco", esNuevo: false, desc: "Coberto com um delicioso molho branco cremoso artesanal." },
+            { nombre: "Fajitas de Frango", esNuevo: false, desc: "Tiras de frango salteadas com vegetais frescos." },
+            { nombre: "Taco Tipo Mexicano", esNuevo: false, desc: "Recheado com os melhores ingredientes e tempero espetacular." },
+            { nombre: "Camarões Empanados", esNuevo: false, desc: "Camarões crocantes empanados e dourados." },
+            { nombre: "Camarões ao Alho e Óleo", esNuevo: false, desc: "Banhados em um aromático molho de alho e manteiga." },
+            { nombre: "Filé de Peixe", esNuevo: false, desc: "Filé fresco e suculento preparado ao gosto do cliente." },
+            { nombre: "Torresmo (Chicharrones)", esNuevo: false, desc: "Porção de torresmo crocante, carnudo e bem temperado." },
+            { nombre: "Costela Defumada", esNuevo: false, desc: "Costela suína defumada macia e suculenta." },
+            { nombre: "Tábua Mista (Surtidas)", esNuevo: false, desc: "Grande bandeja variada ideal para compartilhar em grupo ou família." },
+            { nombre: "Lagosta", esNuevo: false, desc: "A joia marinha do cardápio. Preparo especial da casa." },
+            { nombre: "Hambúrguer Combo", esNuevo: false, desc: "Hambúrguer clássico delicioso para matar a fome rápido." },
+            { nombre: "Hambúrguer de Carne Desfiada", esNuevo: true, desc: "Delicioso hambúrguer preparado com carne desfiada e molhos especiais." },
+            { nombre: "Hambúrguer Mexicano", esNuevo: false, desc: "Preparado com ingredientes e tempero de toque mexicano." },
+            { nombre: "Hambúrguer Crispy", esNuevo: false, desc: "Com filé de peito de frango empanado super crocante." },
+            { nombre: "Hambúrguer de Siri (Cangreburguer)", esNuevo: false, desc: "Uma receita divertida e secreta do nosso cardápio." },
+            { nombre: "Hambúrguer da Casa", esNuevo: false, desc: "Hambúrguer 1/4 lb, bacon crocante, presunto, queijo e molhos especiais." },
+            { nombre: "Pataburguer (Hambúrguer de Banana)", esNuevo: false, desc: "Hambúrguer inovador onde substituímos o pão por patacones dourados." },
+            { nombre: "Big Cheese", esNuevo: false, desc: "Dois hambúrgueres 1/4 lb, duplo presunto, duplo bacon e muito queijo." },
+            { nombre: "Hambúrguer de Camarão", esNuevo: false, desc: "Especialidade do mar com camarões salteados suculentos." },
+            { nombre: "La Bichota (Hambúrguer Gigante)", esNuevo: false, desc: "Nosso hambúrguer assinatura, o maior e mais recheado do menu." },
+            { nombre: "Vitaminas Naturais e Especiais", esNuevo: false, desc: "<strong>Sabores:</strong> Banana, Banana com Chocolate, Chocolate, Choco-Morango, Manga, Morango, Morango com Banana, Melão, Amora, Melancia, Abacaxi, Morango com Limão, Choco-Amendoim, Creme, Limão com Hortelã, Frutas Vermelhas, Graviola." },
+            { nombre: "Casquinha Normal", esNuevo: false, desc: "Sorvete cremoso clássico servido em casquinha crocante." },
+            { nombre: "Casquinha Doce Pequena", esNuevo: false, desc: "Casquinha doce especial em porção individual." },
+            { nombre: "Casquinha Waffle Grande", esNuevo: false, desc: "Casquinha waffle doce crocante em tamanho grande." },
+            { nombre: "Cestinha de Sorvete Pequena", esNuevo: true, desc: "Cestinha crocante com seleção de sorvetes, perfeita para uma pessoa." },
+            { nombre: "Cestinha de Sorvete Grande", esNuevo: true, desc: "Cestinha grande com variedade de sorvetes, ideal para compartilhar." },
+            { nombre: "Banana Split", esNuevo: false, desc: "Sobremesa clássica com banana fresca, três bolas de sorvete e coberturas." },
+            { nombre: "Salada de Frutas", esNuevo: false, desc: "Mistura fresca de frutas da estação picadas com sorvete e calda doce." },
+            { nombre: "Chocolate Quente Espumoso", esNuevo: false, desc: "Delicioso chocolate quente com espuma cremosa." },
+            { nombre: "Café Expresso", esNuevo: false, desc: "Café intenso e aromático preparado no estilo clássico." },
+            { nombre: "Café Ristretto", esNuevo: false, desc: "Versão concentrada do expresso, com sabor forte e marcante." }
+        ],
+        it: [
+            { nombre: "Quesadillas", esNuevo: true, desc: "Tortilla ripiena di formaggio fuso e carne a scelta." },
+            { nombre: "Papacoys", esNuevo: true, desc: "Patatine stile nachos con gamberetti freschi e salse speciali." },
+            { nombre: "Salsiccia Speciale", esNuevo: true, desc: "Salsicce speciali servite con patatine fritte e salse della casa." },
+            { nombre: "Salsiccia Speciale Grande", esNuevo: true, desc: "Versione grande delle nostre salsicce speciali con più patatine e salse." },
+            { nombre: "Salchipapas Grandi", esNuevo: false, desc: "Abbondante porzione di patatine fritte e wurstel con salse." },
+            { nombre: "Salchipapa Piccola", esNuevo: false, desc: "Porzione singola delle nostre patatine fritte con wurstel." },
+            { nombre: "Salchipapa + Formaggio Piccola", esNuevo: false, desc: "Patatine fritte e wurstel ricoperti di formaggio fuso." },
+            { nombre: "Salchipapa + Formaggio Grande", esNuevo: false, desc: "Porzione gigante di salchipapas ricoperte di formaggio fuso." },
+            { nombre: "Patatine Fritte Grandi", esNuevo: false, desc: "Patatine fritte croccanti taglio classico in porzione abbondante." },
+            { nombre: "Patatine Fritte Piccole", esNuevo: false, desc: "Porzione singola ideale delle nostre patatine croccanti." },
+            { nombre: "Nachos Piccoli (Manzo o Pollo)", esNuevo: false, desc: "Tortillas di mais croccanti con fagioli, carne, formaggio e salse." },
+            { nombre: "Nachos Grandi (Manzo o Pollo)", esNuevo: false, desc: "Grande porzione di nachos ben farcita, ideale da condividere." },
+            { nombre: "Papanacho / Pata Nacho", esNuevo: false, desc: "Combinazione irresistibile di patatine o platano fritto stile nacho." },
+            { nombre: "Chalupas", esNuevo: false, desc: "Tortilla croccante con fagioli, carne, cavolo e salse speciali." },
+            { nombre: "Empanada Farcita (Arreglada)", esNuevo: false, desc: "Panzerotto fritto ripieno, aperto e guarnito con insalata e salse." },
+            { nombre: "Empanada Semplice", esNuevo: false, desc: "Tradizionale empanada fritta con il tuo ripieno preferito." },
+            { nombre: "Taco Tico di Manzo", esNuevo: false, desc: "Taco arrotolato croccante ripieno di manzo, cavolo e salse." },
+            { nombre: "Taco Tico di Pollo", esNuevo: false, desc: "Taco croccante ripieno di gustoso pollo sfilacciato." },
+            { nombre: "Patacones Farciti", esNuevo: false, desc: "Platani verdi fritti croccanti con crema di fagioli, carne e insalata." },
+            { nombre: "Patacón Farcito con Gamberetti", esNuevo: false, desc: "Patacón gigante farcito con abbondanti gamberetti." },
+            { nombre: "Porzione di Patacones", esNuevo: false, desc: "Platani verdi dorati e croccanti, ideali come contorno." },
+            { nombre: "Quesadillas (Fast Food)", esNuevo: false, desc: "Grande tortilla di grano tostata ripiena di formaggio fuso e carne." },
+            { nombre: "Riso alla Cantonese", esNuevo: false, desc: "Delizioso riso saltato con il tocco segreto della casa." },
+            { nombre: "Riso con Maiale", esNuevo: false, desc: "Con teneri bocconcini di maiale saporiti." },
+            { nombre: "Riso con Pollo", esNuevo: false, desc: "Il grande classico riso con pollo in stile costaricano." },
+            { nombre: "Riso con Gamberetti", esNuevo: false, desc: "Preparato con gamberetti freschi molto saporiti." },
+            { nombre: "Gamberetti con Riso", esNuevo: false, desc: "Specialità premium ricca di gamberetti." },
+            { nombre: "Casado (Piatto Tipico)", esNuevo: false, desc: "Pranzo completo tipico ed equilibrato dal sapore casalingo." },
+            { nombre: "Zuppa di Mare al Latte", esNuevo: false, desc: "Zuppa cremosa con frutti di mare freschi cucinata nel latte." },
+            { nombre: "Zuppa di Mare in Brodo", esNuevo: false, desc: "Il sapore puro e confortante del mare in un brodo ricco." },
+            { nombre: "Cordon Bleu di Pollo", esNuevo: false, desc: "Petto di pollo ripieno, impanato e dorato alla perfezione." },
+            { nombre: "Alette di Pollo Ripiene", esNuevo: false, desc: "Alette croccanti con un ripieno unico della casa." },
+            { nombre: "Alette di Pollo Classiche", esNuevo: false, desc: "Alette fritte croccanti fuori e succose dentro." },
+            { nombre: "Alette di Pollo (12 pezzi)", esNuevo: false, desc: "Porzione perfetta da gustare e condividere." },
+            { nombre: "Alette di Pollo (24 pezzi)", esNuevo: false, desc: "Il banchetto definitivo per i veri amanti delle alette." },
+            { nombre: "Filetto di Pollo", esNuevo: false, desc: "Tenero petto di pollo alla griglia o cucinato a piacere." },
+            { nombre: "Filetto di Pollo in Salsa Bianca", esNuevo: false, desc: "Ricoperto da una cremosa salsa bianca artigianale." },
+            { nombre: "Fajitas di Pollo", esNuevo: false, desc: "Straccetti di pollo saltati con verdure fresche." },
+            { nombre: "Taco Tipo Messicano", esNuevo: false, desc: "Farcito con i migliori ingredienti e spezie." },
+            { nombre: "Gamberetti Impanati", esNuevo: false, desc: "Gamberetti croccanti impanati e dorati." },
+            { nombre: "Gamberetti all'Aglio", esNuevo: false, desc: "Saltati in una profumata salsa all'aglio e burro." },
+            { nombre: "Filetto di Pesce", esNuevo: false, desc: "Filetto fresco e succoso cucinato secondo i tuoi gusti." },
+            { nombre: "Chicharrones (Pancetta Croccante)", esNuevo: false, desc: "Bocconcini di maiale fritti croccanti, carnosi e saporiti." },
+            { nombre: "Costine Affumicate", esNuevo: false, desc: "Costine di maiale affumicate tenere e succose." },
+            { nombre: "Piatto Misto (Surtidas)", esNuevo: false, desc: "Grande vassoio assortito ideale da condividere in famiglia o in gruppo." },
+            { nombre: "Aragosta", esNuevo: false, desc: "Il gioiello marino del nostro menu. Preparazione speciale della casa." },
+            { nombre: "Hamburger Combo", esNuevo: false, desc: "Classico hamburger delizioso per uno spuntino veloce." },
+            { nombre: "Hamburger di Manzo Sfilacciato", esNuevo: true, desc: "Delizioso hamburger con manzo sfilacciato e salse speciali." },
+            { nombre: "Hamburger Messicano", esNuevo: false, desc: "Preparato con ingredienti e sapori dal tocco messicano." },
+            { nombre: "Hamburger Crispy", esNuevo: false, desc: "Con filetti di petto di pollo impanati super croccanti." },
+            { nombre: "Krabby Patty (Cangreburguer)", esNuevo: false, desc: "Una ricetta divertente e segreta del nostro menu." },
+            { nombre: "Hamburger della Casa", esNuevo: false, desc: "Hamburger da 1/4 lb, bacon croccante, prosciutto, formaggio e salse." },
+            { nombre: "Pataburguer (Hamburger di Platano)", esNuevo: false, desc: "Hamburger innovativo dove il pane è sostituito da patacones dorati." },
+            { nombre: "Big Cheese Burger", esNuevo: false, desc: "Doppio hamburger 1/4 lb, doppio prosciutto, doppio bacon e tanto formaggio." },
+            { nombre: "Hamburger ai Gamberetti", esNuevo: false, desc: "Specialità di mare con succosi gamberetti saltati." },
+            { nombre: "La Bichota (Hamburger Gigante)", esNuevo: false, desc: "Il nostro hamburger simbolo, il più grande e ricco del menu." },
+            { nombre: "Frullati Naturali e Speciali", esNuevo: false, desc: "<strong>Gusti:</strong> Banana, Banana Cioccolato, Cioccolato, Ciocco-Fragola, Mango, Fragola, Fragola Banana, Melone, Mora, Anguria, Ananas, Fragola Limone, Ciocco-Arachidi, Crema, Limone Menta, Frutti di Bosco, Graviola." },
+            { nombre: "Cono Gelato Classico", esNuevo: false, desc: "Gelato morbido classico servito in un cono croccante tradizionale." },
+            { nombre: "Cono Zuccherato Piccolo", esNuevo: false, desc: "Cono dolce zuccherato in porzione singola." },
+            { nombre: "Cono Cialda Zuccherato Grande", esNuevo: false, desc: "Grande cono cialda dolce e croccante." },
+            { nombre: "Cestino di Gelato Piccolo", esNuevo: true, desc: "Cestino di cialda croccante con gelati assortiti, perfetto per uno." },
+            { nombre: "Cestino di Gelato Grande", esNuevo: true, desc: "Grande cestino di cialda con vari gusti di gelato, ideale da condividere." },
+            { nombre: "Banana Split", esNuevo: false, desc: "Dolce classico con banana fresca, tre palline di gelato, cialde e sciroppi." },
+            { nombre: "Macedonia di Frutta", esNuevo: false, desc: "Mix fresco di frutta di stagione a pezzetti con gelato e sciroppo dolce." },
+            { nombre: "Cioccolata Calda Schiumosa", esNuevo: false, desc: "Deliziosa cioccolata calda con schiuma cremosa." },
+            { nombre: "Caffè Espresso", esNuevo: false, desc: "Caffè intenso e aromatico preparato in stile classico." },
+            { nombre: "Caffè Ristretto", esNuevo: false, desc: "Versione concentrata dell'espresso dal gusto forte e profondo." }
+        ]
+    };
+
+    const uiText = {
+        es: {
+            lblIdioma: '<i class="fa-solid fa-globe"></i> Idioma:',
+            headerTel: '<i class="fa-solid fa-phone"></i> Express y SINPE Móvil: 6226 - 4152',
+            btnOrdenarWa: '<i class="fa-brands fa-whatsapp"></i> ¡Pedir por WhatsApp Ahora!',
+            navAntojos: '🍟 Antojos',
+            navArroces: '🍚 Arroces',
+            navSopas: '🍲 Sopas',
+            navEspeciales: '🍽️ Especiales',
+            navHamburguesas: '🍔 Hamburguesas',
+            navHelados: '🍦 Helados',
+            navBebidas: '☕ Bebidas',
+            secAntojos: 'Antojos Rápidos',
+            secArroces: 'Arroces y Casados',
+            secSopas: 'Sopas',
+            secEspeciales: 'Platos Especiales',
+            secHamburguesas: 'Hamburguesas y Burritos',
+            secHelados: 'Batidos y Helados',
+            secBebidas: 'Bebidas Calientes',
+            secUbicacion: 'Ubicación',
+            precioLangosta: 'Depende de la temporada',
+            tipoAgua: 'En Agua',
+            tipoLeche: 'En Leche',
+            footerTagline: 'Pedidos Expreso / SINPE:',
+            badgeNuevo: 'NUEVO'
+        },
+        en: {
+            lblIdioma: '<i class="fa-solid fa-globe"></i> Language:',
+            headerTel: '<i class="fa-solid fa-phone"></i> Delivery & SINPE Móvil: 6226 - 4152',
+            btnOrdenarWa: '<i class="fa-brands fa-whatsapp"></i> Order on WhatsApp Now!',
+            navAntojos: '🍟 Snacks',
+            navArroces: '🍚 Rice Dishes',
+            navSopas: '🍲 Soups',
+            navEspeciales: '🍽️ Specials',
+            navHamburguesas: '🍔 Burgers',
+            navHelados: '🍦 Ice Cream',
+            navBebidas: '☕ Hot Drinks',
+            secAntojos: 'Quick Snacks',
+            secArroces: 'Rice Dishes & Casados',
+            secSopas: 'Soups',
+            secEspeciales: 'House Specials',
+            secHamburguesas: 'Burgers & Burritos',
+            secHelados: 'Smoothies & Ice Cream',
+            secBebidas: 'Hot Drinks',
+            secUbicacion: 'Location',
+            precioLangosta: 'Seasonal price',
+            tipoAgua: 'In Water',
+            tipoLeche: 'In Milk',
+            footerTagline: 'Delivery / SINPE Orders:',
+            badgeNuevo: 'NEW'
+        },
+        fr: {
+            lblIdioma: '<i class="fa-solid fa-globe"></i> Langue :',
+            headerTel: '<i class="fa-solid fa-phone"></i> Livraison & SINPE Móvil : 6226 - 4152',
+            btnOrdenarWa: '<i class="fa-brands fa-whatsapp"></i> Commander sur WhatsApp !',
+            navAntojos: '🍟 Snacks',
+            navArroces: '🍚 Plats de Riz',
+            navSopas: '🍲 Soupes',
+            navEspeciales: '🍽️ Spécialités',
+            navHamburguesas: '🍔 Burgers',
+            navHelados: '🍦 Glaces',
+            navBebidas: '☕ Boissons Chaudes',
+            secAntojos: 'Snacks Rapides',
+            secArroces: 'Plats de Riz & Casados',
+            secSopas: 'Soupes',
+            secEspeciales: 'Spécialités de la Maison',
+            secHamburguesas: 'Burgers & Burritos',
+            secHelados: 'Smoothies & Glaces',
+            secBebidas: 'Boissons Chaudes',
+            secUbicacion: 'Emplacement',
+            precioLangosta: 'Prix selon la saison',
+            tipoAgua: "À l'Eau",
+            tipoLeche: 'Au Lait',
+            footerTagline: 'Commandes Livraison / SINPE :',
+            badgeNuevo: 'NOUVEAU'
+        },
+        de: {
+            lblIdioma: '<i class="fa-solid fa-globe"></i> Sprache:',
+            headerTel: '<i class="fa-solid fa-phone"></i> Lieferservice & SINPE Móvil: 6226 - 4152',
+            btnOrdenarWa: '<i class="fa-brands fa-whatsapp"></i> Jetzt per WhatsApp bestellen!',
+            navAntojos: '🍟 Snacks',
+            navArroces: '🍚 Reisgerichte',
+            navSopas: '🍲 Suppen',
+            navEspeciales: '🍽️ Spezialitäten',
+            navHamburguesas: '🍔 Burger',
+            navHelados: '🍦 Eis',
+            navBebidas: '☕ Heißgetränke',
+            secAntojos: 'Schnelle Snacks',
+            secArroces: 'Reisgerichte & Casados',
+            secSopas: 'Suppen',
+            secEspeciales: 'Spezialitäten des Hauses',
+            secHamburguesas: 'Burger & Burritos',
+            secHelados: 'Smoothies & Eis',
+            secBebidas: 'Heißgetränke',
+            secUbicacion: 'Standort',
+            precioLangosta: 'Saisonpreis',
+            tipoAgua: 'Mit Wasser',
+            tipoLeche: 'Mit Milch',
+            footerTagline: 'Bestellungen / SINPE:',
+            badgeNuevo: 'NEU'
+        },
+        pt: {
+            lblIdioma: '<i class="fa-solid fa-globe"></i> Idioma:',
+            headerTel: '<i class="fa-solid fa-phone"></i> Entrega e SINPE Móvil: 6226 - 4152',
+            btnOrdenarWa: '<i class="fa-brands fa-whatsapp"></i> Pedir pelo WhatsApp Agora!',
+            navAntojos: '🍟 Petiscos',
+            navArroces: '🍚 Arrozes',
+            navSopas: '🍲 Sopas',
+            navEspeciales: '🍽️ Especiais',
+            navHamburguesas: '🍔 Hambúrgueres',
+            navHelados: '🍦 Sorvetes',
+            navBebidas: '☕ Bebidas Quentes',
+            secAntojos: 'Petiscos Rápidos',
+            secArroces: 'Arrozes e Casados',
+            secSopas: 'Sopas',
+            secEspeciales: 'Pratos Especiais',
+            secHamburguesas: 'Hambúrgueres e Burritos',
+            secHelados: 'Vitaminas e Sorvetes',
+            secBebidas: 'Bebidas Quentes',
+            secUbicacion: 'Localização',
+            precioLangosta: 'Depende da temporada',
+            tipoAgua: 'Com Água',
+            tipoLeche: 'Com Leite',
+            footerTagline: 'Pedidos Entrega / SINPE:',
+            badgeNuevo: 'NOVO'
+        },
+        it: {
+            lblIdioma: '<i class="fa-solid fa-globe"></i> Lingua:',
+            headerTel: '<i class="fa-solid fa-phone"></i> Consegna e SINPE Móvil: 6226 - 4152',
+            btnOrdenarWa: '<i class="fa-brands fa-whatsapp"></i> Ordina su WhatsApp Ora!',
+            navAntojos: '🍟 Stuzzichini',
+            navArroces: '🍚 Piatti di Riso',
+            navSopas: '🍲 Zuppe',
+            navEspeciales: '🍽️ Specialità',
+            navHamburguesas: '🍔 Hamburger',
+            navHelados: '🍦 Gelati',
+            navBebidas: '☕ Bevande Calde',
+            secAntojos: 'Stuzzichini Veloci',
+            secArroces: 'Piatti di Riso e Casados',
+            secSopas: 'Zuppe',
+            secEspeciales: 'Specialità della Casa',
+            secHamburguesas: 'Hamburger e Burritos',
+            secHelados: 'Frullati e Gelati',
+            secBebidas: 'Bevande Calde',
+            secUbicacion: 'Posizione',
+            precioLangosta: 'Prezzo di stagione',
+            tipoAgua: 'Con Acqua',
+            tipoLeche: 'Con Latte',
+            footerTagline: 'Ordini Consegna / SINPE:',
+            badgeNuevo: 'NUOVO'
+        }
+    };
+
+    function cambiarIdioma(lang) {
+        const t = uiText[lang];
+        const listaPlatos = platosPorIdioma[lang] || platosES;
+
+        document.documentElement.lang = lang;
+        document.getElementById('lbl-idioma').innerHTML = t.lblIdioma;
+        document.getElementById('header-tel').innerHTML = t.headerTel;
+        document.getElementById('btn-ordenar-wa').innerHTML = t.btnOrdenarWa;
+
+        document.getElementById('nav-antojos').textContent = t.navAntojos;
+        document.getElementById('nav-arroces').textContent = t.navArroces;
+        document.getElementById('nav-sopas').textContent = t.navSopas;
+        document.getElementById('nav-especiales').textContent = t.navEspeciales;
+        document.getElementById('nav-hamburguesas').textContent = t.navHamburguesas;
+        document.getElementById('nav-helados').textContent = t.navHelados;
+        document.getElementById('nav-bebidas').textContent = t.navBebidas;
+
+        document.getElementById('sec-antojos').textContent = t.secAntojos;
+        document.getElementById('sec-arroces').textContent = t.secArroces;
+        document.getElementById('sec-sopas').textContent = t.secSopas;
+        document.getElementById('sec-especiales').textContent = t.secEspeciales;
+        document.getElementById('sec-hamburguesas').textContent = t.secHamburguesas;
+        document.getElementById('sec-helados').textContent = t.secHelados;
+        document.getElementById('sec-bebidas').textContent = t.secBebidas;
+        document.getElementById('sec-ubicacion').textContent = t.secUbicacion;
+
+        document.getElementById('precio-langosta').textContent = t.precioLangosta;
+        document.getElementById('tipo-agua').textContent = t.tipoAgua;
+        document.getElementById('tipo-leche').textContent = t.tipoLeche;
+        document.getElementById('footer-tagline').textContent = t.footerTagline;
+
+        const tarjetas = document.querySelectorAll('.plato-tarjeta');
+        tarjetas.forEach((card, index) => {
+            if (!listaPlatos[index]) return;
+            const h3 = card.querySelector('h3');
+            const desc = card.querySelector('.descripcion');
+            const badgeHtml = listaPlatos[index].esNuevo ? ` <span class="badge-nuevo">${t.badgeNuevo}</span>` : '';
+            h3.innerHTML = listaPlatos[index].nombre + badgeHtml;
+            desc.innerHTML = listaPlatos[index].desc;
+        });
+    }
+</script>
 
 </body>
 </html>
